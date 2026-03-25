@@ -1,0 +1,37 @@
+name: MLOps CI Pipeline
+
+# Le pipeline se déclenche à chaque push ou pull request sur main et develop
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+    branches: [ "main", "develop" ]
+
+jobs:
+  test_model:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Récupération du code (avec support Git LFS indispensable pour lire le .pkl !)
+    - name: Checkout du code
+      uses: actions/checkout@v3
+      with:
+        lfs: true 
+
+    # 2. Configuration de l'environnement Python
+    - name: Installation de Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10' # Vous pouvez adapter selon votre version locale
+
+    # 3. Installation des dépendances
+    - name: Installation des librairies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pytest
+
+    # 4. Exécution des tests unitaires
+    - name: Validation du modèle avec Pytest
+      run: |
+        pytest tests/
