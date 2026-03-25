@@ -17,14 +17,12 @@ jobs:
       uses: actions/checkout@v3
       with:
         lfs: true 
-
-    # 2. Configuration de l'environnement Python
+   # 2. Configuration de l'environnement Python
     - name: Installation de Python
       uses: actions/setup-python@v4
       with:
-        python-version: '3.10' # Vous pouvez adapter selon votre version locale
-
-    # 3. Installation des dépendances
+        python-version: '3.12'
+   # 3. Installation des dépendances
     - name: Installation des librairies
       run: |
         python -m pip install --upgrade pip
